@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+</header>
+<body>
+<div class="container">
+    <h1>Login</h1>
+<form method="POST">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+</body>
+    <li><a href="{{ url_for('register') }}">Don't have an account? Register</a>
+    <li><a href="{{ url_for('forgot_password') }}">Forgot Password</a>
+    <li><a href="{{ url_for('home') }}">Return to Homepage</a>
+</html>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+

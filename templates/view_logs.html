@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login/Logout Logs</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+</header>
+<body>
+<div class="container">
+    <h1>Login / Logout Logs</h1>
+
+    <form method="POST">
+        <label for="search_username">Search by Username:</label>
+        <input type="text" name="search_username" value="{{ search_username }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+    <table border="1">
+        <tr>
+            <th>Timestamp</th><th>IP</th><th>Username</th><th>Method</th><th>Status</th><th>Event</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.ip }}</td>
+            <td>{{ log.username }}</td>
+            <td>{{ log.method }}</td>
+            <td>{{ log.status_code }}</td>
+            <td>{{ log.event_type }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('home') }}">Back to Homepage</a>
+</body>
+</html>

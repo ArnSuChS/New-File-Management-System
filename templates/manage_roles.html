@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage User Roles</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 800px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    button {
+      padding: 5px 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #4CAF50;
+    }
+  </style>
+</head>
+
+<body>
+  <header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+  </header>
+
+  <div class="container">
+    <h1>Manage User Roles</h1>
+    <div style="overflow-x: auto;">
+      <table>
+        <tr>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Current Role</th>
+          <th>New Role</th>
+          <th>Current Department</th>
+          <th>New Department</th>
+          <th>Action</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+          <form method="POST">
+            <input type="hidden" name="user_id" value="{{ user.id }}">
+            <td>{{ user.full_name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              {% if user.user_role == 1 %}
+                Master Admin
+              {% elif user.user_role == 2 %}
+                Group Admin
+              {% else %}
+                Generic User
+              {% endif %}
+            </td>
+            <td>
+              <select name="new_role" required>
+                <option value="0" {% if user.user_role == 0 %}selected{% endif %}>Generic User</option>
+                <option value="2" {% if user.user_role == 2 %}selected{% endif %}>Group Admin</option>
+              </select>
+            </td>
+            <td>{{ user.group_field if user.group_field else "N/A" }}</td>
+            <td>
+              <select name="new_group_field">
+                <option value="">-- Select Department --</option>
+                {% for dept in ["Finance", "Marketing", "Human Resource", "Research", "Operations", "Data Management"] %}
+                  <option value="{{ dept }}" {% if user.group_field == dept %}selected{% endif %}>{{ dept|capitalize }}</option>
+                {% endfor %}
+              </select>
+            </td>
+            <td>
+              <button type="submit">Update</button>
+            </td>
+          </form>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    <a href="{{ url_for('home') }}">Back to Homepage</a>
+  </div>
+</body>
+</html>

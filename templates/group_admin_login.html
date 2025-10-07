@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Group Admin Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+</header>
+<body>
+<div class="container">
+    <h1>Group Admin Login</h1>
+    <form method="POST">
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required><br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('login') }}">Back to Main Login</a>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload File</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 { text-align: center; text-transform: capitalize; }
+        label { display: block; margin-top: 20px; font-weight: bold; }
+        input[type="file"],
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+</header>
+<body>
+<div class="container">
+    <h2>Upload File</h2>
+
+    <form id="uploadForm" method="POST" enctype="multipart/form-data">
+        {% if user_type == 1 %}
+            <label for="department">Upload for Department:</label>
+            <select name="department" required>
+                <option value="">-- Select Department --</option>
+                {% for dep in departments %}
+                    <option value="{{ dep }}">{{ dep|capitalize }}</option>
+                {% endfor %}
+            </select>
+        {% elif user_type == 2 %}
+            <p><strong>Department:</strong> {{ group_field|capitalize }}</p>
+            <input type="hidden" name="department" value="{{ group_field }}">
+        {% endif %}
+
+	<label for="tags">Select Tag Type:</label>
+        <select name="tags" required>
+            <option value="">-- Select Tag --</option>
+             <option value="notice">Notices</option>
+            <option value="advertisement">Advertisements</option>
+            <option value="departmental">Departmental File</option>
+            
+        </select>
+
+        <label for="type">Select File Type:</label>
+        <select name="tags" required>
+            <option value="">-- Select Tag --</option>
+            <option value="image">Image</option>
+            <option value="pdf">PDF</option>
+            <option value="presentation">Presentation</option>
+            <option value="document">Document</option>
+            <option value="text">Text</option>
+            <option value="excel">Excel</option>
+        </select>
+
+        <label for="file">Select File:</label>
+        <input type="file" name="file" required>
+
+        <label for="folder">Folder:</label>
+        <input type="text" name="folder" required>
+
+        <label for="description">Description:</label>
+        <textarea name="description" rows="3" required></textarea>
+
+        <label for="sensitivity">Sensitivity:</label>
+        <select name="sensitivity" required>
+            <option value="non-sensitive">Non-sensitive</option>
+            <option value="sensitive">Sensitive</option>
+        </select>
+
+        <button type="submit">Upload</button>
+    </form>
+    <br>
+    <a href="{{ url_for('home') }}">Back to Homepage</a>
+</div>
+</body>
+</html>

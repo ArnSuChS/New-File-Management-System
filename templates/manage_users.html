@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+</header>
+<body>
+<div class="container">
+    <h1>Manage Users</h1>
+    <table border="1">
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user['full_name'] }}</td>
+            <td>{{ user['email'] }}</td>
+            <td>{{ user['city'] }}</td>
+            <td>
+                {% if user['is_verified'] %}
+                    Verified
+                {% else %}
+                    Not Verified
+                {% endif %}
+            </td>
+            <td>
+                {% if not user['is_verified'] %}
+                <form method="POST" action="{{ url_for('verify_user', user_id=user['id']) }}" style="display:inline;">
+                    <button type="submit">Verify</button>
+                </form>
+                {% endif %}
+                <form method="POST" action="{{ url_for('delete_user', user_id=user['id']) }}" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    {% if session.user_type == 1 %}
+    <a href="{{ url_for('home') }}">Back to Home</a>
+{% elif session.user_type == 2 %}
+    <a href="{{ url_for('home') }}">Back to Home</a>
+{% else %}
+    <a href="{{ url_for('home') }}">Back to Home</a>
+{% endif %}
+</body>
+</html>
+
+
+

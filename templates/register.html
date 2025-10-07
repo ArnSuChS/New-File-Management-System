@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<header style="display: flex; align-items: center; padding: 10px; background-color: #f8f9fa;">
+    <img src="{{ url_for('static', filename='images/penal-code-20910-pc-california-law-re-writing-pen-knives.jpg') }}" alt="Logo" style="height: 60px; margin-right: 15px;">
+    <h1 style="margin: 0; font-size: 24px;">File Management System</h1>
+</header>
+<body>
+<div class="container">
+    <h1>Register</h1>
+    <form method="POST" enctype="multipart/form-data">
+  	<input type="text" name="full_name" placeholder="Full Name" required>
+  	<input type="email" name="email" placeholder="Email" required>
+  	<input type="date" name="dob" placeholder="Date of Birth" required>
+  	<input type="text" name="city" placeholder="City" required>
+  	<input type="password" name="password" placeholder="Password" required>
+  	<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+	
+
+  	<button type="submit">Register</button>
+   </form>
+    <a href="{{ url_for('login') }}">Already have an account? Login</a>
+</body>
+</html>
